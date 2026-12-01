@@ -1,35 +1,15 @@
 <!DOCTYPE html>
-<html><head><title>Iceberg CSS test page</title>
-<style>
-:root { --accent: #c2410c; --soft: #fff4e5; }
-body { color: #1b1b1b; }
-h1 { color: var(--accent); text-align: center; }
-.box { background: var(--soft); color: #333; }
-.dark { background: #1f2937; color: #f9fafb; }
-.mark { background: #ffe066; }
-.big { font-size: 28px; }
-.b { font-weight: bold; } .i { font-style: italic; }
-.gone { display: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-a { color: #0369a1; }
-#only-id { color: #15803d; }
-.red { color: red; } p.red { color: #b91c1c; }
-@media print { p { display: none; } }
-</style></head>
+<html><head><title>Iceberg linked CSS test</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="print-only.css" media="print">
+<style>.inline-wins { color: #15803d; }</style>
+</head>
 <body>
-<h1>CSS lite test</h1>
-<p>1. Plain paragraph in the normal colour.</p>
-<div class="box"><p>2. This block has a pale orange background.</p></div>
-<div class="dark"><p>3. Light text on a dark block.</p><p>4. A <a href="#">link on dark</a> should stay readable.</p></div>
-<p>5. Some <span class="mark">highlighted words</span> inside a sentence.</p>
-<p class="big">6. This line should look like a heading (big font-size).</p>
-<p>7. <span class="b">Bold</span>, <span class="i">italic</span> and <span class="b i">both</span>.</p>
-<p id="only-id">8. Green text from an #id rule.</p>
-<p class="red">9. Dark red text (p.red beats .red).</p>
-<p>10. <span class="gone">THIS MUST NOT SHOW</span>The hidden word is missing before this sentence.</p>
-<p>11. <span class="sr-only">THIS MUST NOT SHOW EITHER</span>Screen-reader-only text is hidden too.</p>
-<div style="text-align:center">12. Centered with a style attribute.</div>
-<p style="color:#fff">13. White on white: Iceberg ignores colours it cannot read.</p>
-<p hidden>THIS MUST NOT SHOW (hidden attribute)</p>
-<p>14. The end. The @media print rule must not hide this paragraph.</p>
+<h1>Linked style sheet test</h1>
+<p>1. Loading this page should first show "Loading style sheet 1/1..." in the status line.</p>
+<p class="note">2. This paragraph is styled by demo.css (pale blue box, dark blue text).</p>
+<p class="warn">3. Also from demo.css: white text on a red box.</p>
+<p class="note inline-wins">4. Same as 2, but the inline style block sets the text green.</p>
+<p class="hide-me">5. THIS MUST NOT SHOW (display:none in demo.css).</p>
+<p>6. This line has no class and keeps the normal look.</p>
 </body></html>
