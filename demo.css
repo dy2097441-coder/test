@@ -1,0 +1,7 @@
+:root { --blue: #1d4ed8; }
+body { color: #111; }
+h1 { color: var(--blue); }
+.note { background: #e0f2fe; color: var(--blue); }
+.warn { background: #b91c1c; color: #fff; font-weight: bold; }
+.hide-me { display: none; }
+@media print { .note { display: none; } }
