@@ -1,15 +1,60 @@
 <!DOCTYPE html>
-<html><head><title>Iceberg linked CSS test</title>
-<link rel="stylesheet" href="demo.css">
-<link rel="stylesheet" href="print-only.css" media="print">
-<style>.inline-wins { color: #15803d; }</style>
-</head>
+<html><head><title>Iceberg JavaScript test page</title>
+<style>.ok { color: #15803d; } .box { background: #fff4e5; }</style></head>
 <body>
-<h1>Linked style sheet test</h1>
-<p>1. Loading this page should first show "Loading style sheet 1/1..." in the status line.</p>
-<p class="note">2. This paragraph is styled by demo.css (pale blue box, dark blue text).</p>
-<p class="warn">3. Also from demo.css: white text on a red box.</p>
-<p class="note inline-wins">4. Same as 2, but the inline style block sets the text green.</p>
-<p class="hide-me">5. THIS MUST NOT SHOW (display:none in demo.css).</p>
-<p>6. This line has no class and keeps the normal look.</p>
+<h1>JavaScript lite test</h1>
+<p>Each line below is written by a script. If a line says <b>MISSING</b> it was not run.</p>
+
+<script>
+document.write("<p class=ok>1. document.write works (this paragraph is green because the written HTML uses the page's CSS).</p>");
+</script>
+
+<script>
+var total = 0;
+for (var i = 1; i <= 100; i++) total += i;
+document.write("<p>2. The sum of 1 to 100 is " + total + " (should be 5050).</p>");
+</script>
+
+<script>
+class Animal { constructor(n) { this.name = n; } speak() { return this.name + " makes a sound"; } }
+class Dog extends Animal { speak() { return super.speak() + " (woof)"; } }
+var words = ["alpha", "beta", "gamma"].map(function (w, i) { return (i + 1) + "=" + w.toUpperCase(); });
+document.write("<p>3. " + new Dog("Rex").speak() + "; " + words.join(", ") + "; JSON: " + JSON.stringify({ a: [1, 2, { b: null }], c: "x" }) + "</p>");
+</script>
+
+<script>
+var d = new Date(86400000 * 365.25 * 30);
+document.write("<p>4. Math and dates: " + (0.1 + 0.2) + ", " + (1234.5678).toFixed(2) + ", " + Math.round(Math.sqrt(144)) + ", " + d.getUTCFullYear() + ", " + (255).toString(16) + "</p>");
+</script>
+
+<script>
+var s = new Set([3, 1, 3, 2]); var m = new Map([["k", 1]]); m.set("j", 2);
+document.write("<p>5. Set size " + s.size + ", Map: " + [...m].join(";") + ", destructuring: " + (function () { var [a, , c = 9] = [1, 2]; var { x, y = 5 } = { x: 4 }; return [a, c, x, y].join(","); })() + "</p>");
+</script>
+
+<script>
+document.write("<p>6. A script with an error follows; the page must carry on.</p>");
+</script>
+<script>
+console.log("this goes to about:console");
+console.warn("a warning");
+undefinedFunction();
+</script>
+
+<script>
+document.write("<p>7. Written after the error: scripts keep working. <span id=late>(this word is replaced by a timer: <b>MISSING</b>)</span></p>");
+setTimeout(function () { document.title = "Timer ran - Iceberg JS test"; console.log("timer ran"); }, 50);
+window.onload = function () { console.log("onload ran"); };
+</script>
+
+<script src="never-fetched.js"></script>
+<script type="text/template"><p>MISSING (not JavaScript: must not run)</p></script>
+
+<div class="box"><script>document.write("<p>8. Inside a box with a CSS background.</p>");</script></div>
+
+<script>
+document.write("<p>9. Location: " + location.hostname + " " + location.pathname + "</p>");
+document.write("<p>10. To test redirects open about:console now (script output) and about:js (switch scripts off and reload this page: lines 1 to 10 disappear).</p>");
+</script>
+<noscript><p>(This line is for browsers without scripts. Iceberg shows it, because it cannot be sure the scripts above worked.)</p></noscript>
 </body></html>
